@@ -11,7 +11,7 @@ def processar_configuracao_usuario_seguro(config_b64):
         return False
 
     try:
-        config_obj = yaml.load(decoded)
+        config_obj = yaml.load(decoded, Loader=yaml.SafeLoader)
         if not isinstance(config_obj, dict):
             print("Configuração deve ser um mapeamento (dict).")
             return False
